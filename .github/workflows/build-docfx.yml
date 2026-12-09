@@ -1,0 +1,38 @@
+on:
+  workflow_call:
+    inputs:
+      docfx_file:
+        required: true
+        type: string
+
+jobs:
+  build_docfx_push_job:
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          
+      # - name: setup_pages
+      #   uses: actions/configure-pages@v5
+
+      - name: debug_vars
+        shell: pwsh
+        run: |
+          Write-Host "docfx_file: ${{ inputs.docfx_file }}"
+
+      - name: install_docfx
+        shell: pwsh
+        run: dotnet tool update -g docfx
+
+      - name: build_docfx
+        shell: pwsh
+        run: docfx ${{ inputs.docfx_file }}
+
+      - name: upload_pages_artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true

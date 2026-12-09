@@ -56,7 +56,7 @@ jobs:
         run: |
           Get-ChildItem -Recurse
 
-      # - name: Make msixbundle
+      # - name: make_msixbundle
       #   id: bundler
       #   uses: LanceMcCarthy/Action-MsixBundler@v3
       #   with:
@@ -66,13 +66,13 @@ jobs:
       #   env:
       #     MajorMinorPatch: ${{needs.build.outputs.MajorMinorPatch}}
         
-      # - name: Verify msixbundle File Path
+      # - name: verify_msixbundle_file_path
       #   shell: pwsh
       #   run: |
       #     $path_to_my_msix_bundle = "${{ steps.bundler.outputs.msixbundle_path }}"
       #     Write-Output $path_to_my_msix_bundle
 
-      # - name: Upload Bundle
+      # - name: upload_bundle
       #   uses: actions/upload-artifact@v7
       #   with:
       #     name: msixbundle

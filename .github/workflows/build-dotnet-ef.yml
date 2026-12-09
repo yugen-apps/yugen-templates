@@ -38,7 +38,7 @@ jobs:
     steps:
 
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -75,7 +75,7 @@ jobs:
           Get-ChildItem -Recurse
 
       - name: ef_install
-        shell: bash
+        shell: pwsh
         run: >
           dotnet tool install dotnet-ef  
           --global  
@@ -91,7 +91,7 @@ jobs:
           --property:Version="${{ inputs.project_version }}"
 
       - name: ef_migrations_bundle
-        shell: bash
+        shell: pwsh
         run: >
           dotnet ef migrations bundle  
           --configuration "${{ inputs.project_configuration }}"  

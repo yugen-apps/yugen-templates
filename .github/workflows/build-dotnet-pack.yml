@@ -31,7 +31,7 @@ jobs:
     steps:
 
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -76,7 +76,7 @@ jobs:
 
       - name: dotnet_pack
         continue-on-error: true
-        shell: bash
+        shell: pwsh
         run: >
           dotnet pack "${{ inputs.project_name }}"
           --configuration "${{ inputs.project_configuration }}"

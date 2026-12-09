@@ -94,8 +94,8 @@ jobs:
             ]
 
       - name: debug_url
-        shell: bash
-        run: echo "The webapp-url is ${{ steps.settings.outputs.webapp-url }}"
+        shell: pwsh
+        run: Write-Host "The webapp-url is ${{ steps.settings.outputs.webapp-url }}"
 
       - name: deploy_azure_web_app
         id: deploy-to-webapp
